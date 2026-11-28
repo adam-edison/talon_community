@@ -45,3 +45,5 @@ start ember <number>: insert("/start emb-{number}")
     key(enter)
 
 clear everything: user.clear_panes_after_first()
+
+clear everything everywhere: user.clear_panes_after_first_in_all_tabs()

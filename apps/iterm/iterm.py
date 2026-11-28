@@ -26,6 +26,17 @@ tell application "iTerm2"
 end tell
 """
 
+CLEAR_PANES_AFTER_FIRST_IN_ALL_TABS_SCRIPT = """
+tell application "iTerm2"
+    repeat with currentTab in tabs of current window
+        set paneList to sessions of currentTab
+        repeat with paneIndex from 2 to count of paneList
+            tell item paneIndex of paneList to write text "clear"
+        end repeat
+    end repeat
+end tell
+"""
+
 SELECT_PANE_SCRIPT = """
 tell application "iTerm2"
     tell session {pane_number} of current tab of current window to select
@@ -57,6 +68,10 @@ class PaneActions:
     def clear_panes_after_first():
         """Runs clear in every pane of the current iTerm tab except the first one."""
         applescript.run(CLEAR_PANES_AFTER_FIRST_SCRIPT)
+
+    def clear_panes_after_first_in_all_tabs():
+        """Runs clear in every pane except the first one in each tab of the current iTerm window."""
+        applescript.run(CLEAR_PANES_AFTER_FIRST_IN_ALL_TABS_SCRIPT)
 
     def set_iterm_tab_primary(number: int):
         """Sets the primary iTerm tab number."""
