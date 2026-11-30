@@ -1,7 +1,7 @@
 mode: user.game
 -
 
-^command mode$:
+^(command | mixed) mode$:
     mode.disable("user.game")
     user.mixed_mode()
     app.notify("Mixed mode enabled")
