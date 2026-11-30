@@ -2,7 +2,7 @@
 Global workflow sounds: scroll (sss/shh) and command/dictation toggle.
 
 - Scrolling: sss/shh sustained 300ms scroll up/down.
-- Command/dictation toggle: whistle.
+- Mixed/command toggle: whistle.
 """
 
 from talon import Module, actions, cron, ctrl, scope, ui
@@ -24,29 +24,24 @@ ITERM_BUNDLE_ID = "com.googlecode.iterm2"
 # --- Mode switch: command <-> dictation with notification ---
 
 
-def _switch_to_dictation():
-    actions.mode.disable("sleep")
-    actions.mode.disable("command")
-    actions.mode.enable("dictation")
-    actions.user.code_clear_language_mode()
-    actions.user.gdb_disable()
-    actions.app.notify("Dictation mode")
+def _switch_to_mixed():
+    actions.user.mixed_mode()
+    actions.app.notify("Mixed mode")
 
 
 def _switch_to_command():
-    actions.mode.disable("sleep")
-    actions.mode.disable("dictation")
-    actions.mode.enable("command")
+    actions.user.command_mode()
     actions.app.notify("Command mode")
 
 
-def _toggle_command_dictation():
+def _toggle_mixed_command():
     modes = scope.get("mode", set())
+    is_command_only = "command" in modes and "dictation" not in modes
 
-    if "dictation" in modes and "command" not in modes:
-        _switch_to_command()
-    else:
-        _switch_to_dictation()
+    if is_command_only:
+        _switch_to_mixed()
+        return
+    _switch_to_command()
 
 
 _drag_relay_job: cron.Job | None = None
@@ -230,9 +225,9 @@ class Actions:
         _save_speed(app_name, clamped)
         _notify_speed(app_name, clamped)
 
-    def workflow_toggle_command_dictation():
-        """Toggle between command and dictation mode."""
-        _toggle_command_dictation()
+    def workflow_toggle_mixed_command():
+        """Toggle between mixed mode and command mode."""
+        _toggle_mixed_command()
 
     def workflow_toggle_left_drag():
         """Toggle left mouse drag and show ON/OFF notification."""

@@ -108,7 +108,10 @@ settings():
     # user.window_snap_screen = "size aware"
 
     # Mode enabled on Talon launch (command by default; dictation, mixed or sleep are other options)
-    # user.initial_mode = "sleep"
+    user.initial_mode = "mixed"
+
+    # Show a colored dot for the current mode: green mixed, blue command, gold dictation, grey sleep, black muted
+    user.mode_indicator_show = true
 
     # Puts Talon into sleep mode if no commands are spoken for a defined period of time.
     # user.listening_timeout_minutes = 3
