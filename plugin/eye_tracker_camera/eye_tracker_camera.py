@@ -5,9 +5,15 @@ infrared image on its primary image stream (stream 1294). The tracker
 sends that stream while a script listens to the tracker's "vga" topic.
 The tracker ignores a listener that a user script registers in the
 script's own resource context. This script registers the listener in
-Talon's main resource context instead. Talon's own handler fails on each image frame, so this script reads the
-frames straight from the tracker's USB stream messages instead.
+Talon's main resource context instead.
+
+Talon's own handler fails on each image frame. This script reads the
+frames straight from the tracker's USB stream messages instead. While the
+window is open, a logging filter drops the error that Talon logs for each
+image frame.
 """
+
+import logging
 
 import talon
 from talon import Module, app, canvas, ui
@@ -23,6 +29,9 @@ IMAGE_SCALE = 2
 IMAGE_SIZE = 280
 WINDOW_SIZE = IMAGE_SIZE * IMAGE_SCALE
 WINDOW_TOP_MARGIN = 60
+
+TALON_STREAM_HANDLER_TEXT = "cb=TobiiEC.on_stream"
+TALON_IMAGE_FRAME_ERROR_TEXT = "'skia.Image' object has no attribute 'tracker'"
 
 BACKGROUND_COLOR = "000000ff"
 TEXT_COLOR = "ff7043ff"
@@ -69,6 +78,18 @@ def _on_stream_message(message):
     _latest_image = _image_from_row(row)
 
 
+def _is_talon_image_frame_error(record):
+    message = record.getMessage()
+    from_stream_handler = TALON_STREAM_HANDLER_TEXT in message
+    is_image_frame_error = TALON_IMAGE_FRAME_ERROR_TEXT in message
+    return from_stream_handler and is_image_frame_error
+
+
+def _drop_talon_image_frame_errors(record):
+    """Logging filter that drops Talon's image frame error and keeps every other record."""
+    return not _is_talon_image_frame_error(record)
+
+
 def _draw_waiting(c):
     c.paint.style = Paint.Style.FILL
     c.paint.textsize = TEXT_SIZE
@@ -108,6 +129,7 @@ def _show():
     if _tracker is None:
         app.notify("No eye tracker connected")
         return
+    logging.getLogger().addFilter(_drop_talon_image_frame_errors)
     _tracker.device.register("stream", _on_stream_message)
     with rctx.main.enter():
         _tracker.register(IMAGE_TOPIC, _on_image_topic)
@@ -120,6 +142,7 @@ def _hide():
     with rctx.main.enter():
         _tracker.unregister(IMAGE_TOPIC, _on_image_topic)
     _tracker.device.unregister("stream", _on_stream_message)
+    logging.getLogger().removeFilter(_drop_talon_image_frame_errors)
     _window.unregister("draw", _draw)
     _window.close()
     _window = None
@@ -155,7 +178,19 @@ def _remove_leftover_subscriptions():
         _remove_leftover_tracker_subscriptions(tracker)
 
 
+def _remove_leftover_log_filters():
+    """Remove the log filter that an earlier load of this script left on the root logger.
+
+    Talon does not remove that filter when this script reloads.
+    """
+    root_logger = logging.getLogger()
+    leftover_filters = list(filter(_belongs_to_this_script, root_logger.filters))
+    for leftover_filter in leftover_filters:
+        root_logger.removeFilter(leftover_filter)
+
+
 _remove_leftover_subscriptions()
+_remove_leftover_log_filters()
 
 
 @mod.action_class
