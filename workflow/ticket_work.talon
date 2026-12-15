@@ -6,5 +6,5 @@ open ember <number>:
 show pr <number>:
     user.open_in_brave("https://github.com/adam-edison/kivaro/pull/{number}")
 
-open review <number>:
+open (review | request) <number>:
     user.open_in_brave("https://github.com/adam-edison/run-my-day-app/pull/{number}")
