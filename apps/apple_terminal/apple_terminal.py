@@ -36,6 +36,15 @@ class UserActions:
 
         return title
 
+    def follower():
+        actions.key("alt:down")
+        actions.mouse_click(0)
+        actions.key("alt:up")
+        actions.sleep("500ms")
+        actions.key("down:2")
+        actions.sleep("50ms")
+        actions.key("enter")
+
 
 @ctx.action_class("app")
 class app_actions:

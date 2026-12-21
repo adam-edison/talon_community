@@ -25,10 +25,3 @@ resume:
     key(enter)
 
 paste image: key(ctrl-v)
-
-follower:
-    mouse_click(1)
-    sleep(500ms)
-    key(down:2)
-    sleep(50ms)
-    key(enter)

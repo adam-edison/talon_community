@@ -135,6 +135,14 @@ class Actions:
         rect = ui.active_window().rect
         actions.mouse_move(rect.center.x, rect.center.y)
 
+    def follower():
+        """Follow a link or item under the cursor"""
+        actions.tracking.zoom_cancel()
+        actions.key("cmd:down")
+        actions.mouse_click(0)
+        actions.key("cmd:up")
+        actions.user.grid_close()
+
 
 @ctx.action_class("user")
 class UserActions:
