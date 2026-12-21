@@ -19,3 +19,5 @@ window <number>:
     sleep(300ms)
     insert("{number}")
     key(enter)
+
+(inspector | developer tools): browser.toggle_dev_tools()
