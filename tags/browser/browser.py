@@ -25,6 +25,20 @@ class Actions:
         """Open the url in the address bar in a new tab"""
         actions.key("alt-enter")
 
+    def browser_ready_right():
+        """Move the current tab to a new window, snap the window right, then open the inspector"""
+        try:
+            actions.user.rango_move_tab_to_new_window()
+        except TimeoutError:
+            app.notify(
+                "Could not move the tab. Make sure the Rango browser extension is installed and enabled."
+            )
+            return
+        actions.sleep("500ms")
+        actions.user.snap_window_to_position("RIGHT")
+        actions.sleep("300ms")
+        actions.browser.toggle_dev_tools()
+
 
 @ctx.action_class("user")
 class UserActions:

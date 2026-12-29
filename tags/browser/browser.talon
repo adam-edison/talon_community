@@ -5,6 +5,8 @@ tag(): user.address
 tag(): user.find
 tag(): user.navigation
 
+ready right: user.browser_ready_right()
+
 go page | page focus: browser.focus_page()
 
 go home: browser.go_home()
