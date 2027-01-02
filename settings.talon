@@ -113,6 +113,9 @@ settings():
     # Show a colored dot for the current mode: green mixed, blue command, gold dictation, grey sleep, black muted
     user.mode_indicator_show = true
 
+    # Move the mode indicator 300 pixels left of the screen center so it does not cover menu bar icons
+    user.mode_indicator_x_offset = -300.0
+
     # Puts Talon into sleep mode if no commands are spoken for a defined period of time.
     # user.listening_timeout_minutes = 3
 

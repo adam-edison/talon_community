@@ -9,6 +9,10 @@ settings():
     user.mode_indicator_x = 0.5
     # Align top. (0=top, 0.5=center, 1=bottom)
     user.mode_indicator_y = 0
+    # Horizontal offset in pixels from user.mode_indicator_x. Negative moves left, positive moves right.
+    user.mode_indicator_x_offset = 0.0
+    # Vertical offset in pixels from user.mode_indicator_y. Negative moves up, positive moves down.
+    user.mode_indicator_y_offset = 0.0
     # Slightly transparent
     user.mode_indicator_color_alpha = 0.75
     # Grey gradient

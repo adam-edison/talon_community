@@ -41,6 +41,18 @@ mod.setting(
     desc="Mode indicator center Y-position in percentages(0-1). 0=top, 1=bottom",
 )
 mod.setting(
+    "mode_indicator_x_offset",
+    type=float,
+    default=0,
+    desc="Mode indicator horizontal offset in pixels from mode_indicator_x. Negative moves left, positive moves right",
+)
+mod.setting(
+    "mode_indicator_y_offset",
+    type=float,
+    default=0,
+    desc="Mode indicator vertical offset in pixels from mode_indicator_y. Negative moves up, positive moves down",
+)
+mod.setting(
     "mode_indicator_color_alpha",
     type=float,
     desc="Mode indicator alpha/opacity in percentages(0-1). 0=fully transparent, 1=fully opaque",
@@ -98,6 +110,8 @@ setting_values = dict.fromkeys(
         "user.mode_indicator_size",
         "user.mode_indicator_x",
         "user.mode_indicator_y",
+        "user.mode_indicator_x_offset",
+        "user.mode_indicator_y_offset",
         "user.mode_indicator_color_alpha",
         "user.mode_indicator_color_gradient",
         "user.mode_indicator_color_mute",
@@ -191,12 +205,22 @@ def move_indicator():
     radius = settings.get("user.mode_indicator_size") * scale / 2
 
     x = rect.left + min(
-        max(settings.get("user.mode_indicator_x") * rect.width - radius, 0),
+        max(
+            settings.get("user.mode_indicator_x") * rect.width
+            + settings.get("user.mode_indicator_x_offset") * scale
+            - radius,
+            0,
+        ),
         rect.width - 2 * radius,
     )
 
     y = rect.top + min(
-        max(settings.get("user.mode_indicator_y") * rect.height - radius, 0),
+        max(
+            settings.get("user.mode_indicator_y") * rect.height
+            + settings.get("user.mode_indicator_y_offset") * scale
+            - radius,
+            0,
+        ),
         rect.height - 2 * radius,
     )
 
