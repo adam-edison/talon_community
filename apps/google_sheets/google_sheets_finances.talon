@@ -1,5 +1,5 @@
 os: mac
-win.title: /Finances.*Google Sheets/
+win.title: /Finances.*(- Google Sheets|docs\.google\.com\/spreadsheets)/
 -
 
 today:
